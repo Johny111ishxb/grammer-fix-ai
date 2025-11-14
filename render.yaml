@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: grammarfix-ai
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: REACT_APP_GEMINI_API_KEY
+        sync: false  # Add this in Render dashboard manually
+    buildFilter:
+      paths:
+      - src/**
+      - public/**
+      - package.json
+      - Dockerfile
+      - nginx.conf
+    healthCheckPath: /
+    autoDeploy: true
